@@ -1,0 +1,39 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root, .exporting {
+  --bg: 210 11% 96%; --card: 0 0% 100%; --fg: 0 0% 18%; --muted: 0 0% 42%;
+  --primary: 23 83% 45%; --accent: 24 83% 47%; --soft: .06; --line: 214 16% 87%; --danger: 0 70% 50%;
+  color-scheme: light;
+}
+.dark { --bg: 0 0% 15%; --card: 0 0% 20%; --fg: 210 11% 96%; --muted: 0 0% 68%;
+  --primary: 24 85% 54%; --accent: 26 92% 62%; --soft: .22; --line: 0 0% 28%; --danger: 0 72% 62%; color-scheme: dark; }
+.dark .exporting, .dark.exporting { --bg: 210 11% 96%; --card: 0 0% 100%; --fg: 0 0% 18%; --muted: 0 0% 42%;
+  --primary: 23 83% 45%; --accent: 24 83% 47%; --soft: .06; --line: 214 16% 87%; color-scheme: light; }
+
+* { border-color: hsl(var(--line)); }
+body { @apply bg-bg text-fg font-sans text-sm antialiased; }
+body::before { content: ''; position: fixed; inset: 0; z-index: -1; pointer-events: none;
+  background: radial-gradient(600px 400px at 0 0, hsl(24 83% 47% / .10), transparent 70%),
+              radial-gradient(600px 400px at 100% 0, hsl(24 83% 47% / .06), transparent 70%); }
+:focus-visible { outline: 2px solid hsl(var(--primary)); outline-offset: 2px; }
+
+@layer components {
+  .surface { @apply bg-card border rounded-2xl p-4 sm:p-5 min-w-0; box-shadow: 0 1px 2px rgb(0 0 0 / .05), 0 8px 30px rgb(0 0 0 / .03); }
+  .field { @apply h-9 w-full min-w-0 rounded-lg border border-transparent bg-transparent px-2 text-sm placeholder:text-muted/70 hover:border-line focus:border-primary focus:outline-none; }
+  .boxed { @apply border-line; }
+  .btn { @apply inline-flex items-center justify-center gap-2 h-9 px-3 rounded-lg border bg-card font-medium hover:border-primary disabled:opacity-50; }
+  .btn-primary { @apply bg-primary border-primary text-white; }
+  .icon-btn { @apply inline-grid place-items-center h-9 w-9 shrink-0 rounded-full hover:bg-accent/10; }
+  .label { @apply text-[10px] font-semibold uppercase tracking-[.16em] text-muted; }
+  .add { @apply mt-3 inline-flex items-center gap-1.5 font-semibold text-primary; }
+  .h2 { @apply font-serif text-lg leading-snug mb-3; }
+  .del { @apply text-muted hover:text-danger lg:opacity-0 lg:group-hover:opacity-100 focus:opacity-100; }
+}
+.enter { animation: enter .35s ease-out; }
+@keyframes enter { from { opacity: 0; transform: translateY(8px); } }
+.soft { background: hsl(var(--accent) / var(--soft)); }
+.exporting .no-print { display: none !important; }
+.exporting .enter { animation: none; }
+@media (prefers-reduced-motion: reduce) { .enter { animation: none; } }
